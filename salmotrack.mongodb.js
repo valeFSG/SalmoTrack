@@ -1,6 +1,13 @@
+// v=====================================================v SalmoTrack LIMPIEZA v=====================================================v
+// Elimina la base anterior completa (colecciones y documentos viejos)
+use('salmotrack_bd');
+db.dropDatabase();
+
+// Verificar: no debe quedar ninguna colección
+db.getCollectionNames();
+
 // v=====================================================v SalmoTrack Creacion (CREATE) v=====================================================v
 use('salmotrack_bd');
-db.ciclos_cultivo.drop();
 
 db.ciclos_cultivo.insertOne({
   codigo_siembra: "SIE-0001",
@@ -12,7 +19,7 @@ db.ciclos_cultivo.insertOne({
   peso_promedio_g: 80.5,
   centro: { nombre: "Centro Angelmo", comuna: "Puerto Montt", region: "Los Lagos" },
   jaula: { numero: 1, capacidad_max_peces: 12000, volumen_m3: 8500.5, estado: "EN_COSECHA" },
-  especie: { nombre_comun: "SalmÃ³n del AtlÃ¡ntico", nombre_cientifico: "Salmo salar" },
+  especie: { nombre_comun: "Salmón del Atlántico", nombre_cientifico: "Salmo salar" },
   etiquetas: ["salmon_atlantico", "los_lagos", "cosecha_parcial"],
   cosechas: [
     { fecha: new Date("2026-10-20"),
@@ -33,7 +40,7 @@ db.ciclos_cultivo.insertMany([
     peces_sembrados: 5000, peces_en_agua: 0, peso_promedio_g: 60.0,
     centro: { nombre: "Centro Angelmo", comuna: "Puerto Montt", region: "Los Lagos" },
     jaula: { numero: 2, capacidad_max_peces: 8000, volumen_m3: 6000, estado: "VACIA" },
-    especie: { nombre_comun: "Trucha arcoÃ­ris", nombre_cientifico: "Oncorhynchus mykiss" },
+    especie: { nombre_comun: "Trucha arcoíris", nombre_cientifico: "Oncorhynchus mykiss" },
     etiquetas: ["trucha", "los_lagos", "cosecha_completa"],
     cosechas: [
       { fecha: new Date("2026-01-20"), planta: { nombre: "Planta Calbuco Sur", comuna: "Calbuco" },
@@ -48,7 +55,7 @@ db.ciclos_cultivo.insertMany([
     peces_sembrados: 6000, peces_en_agua: 6000, peso_promedio_g: 75.0,
     centro: { nombre: "Centro Angelmo", comuna: "Puerto Montt", region: "Los Lagos" },
     jaula: { numero: 3, capacidad_max_peces: 8000, volumen_m3: 6000, estado: "EN_CULTIVO" },
-    especie: { nombre_comun: "Trucha arcoÃ­ris", nombre_cientifico: "Oncorhynchus mykiss" },
+    especie: { nombre_comun: "Trucha arcoíris", nombre_cientifico: "Oncorhynchus mykiss" },
     etiquetas: ["trucha", "los_lagos", "en_engorda"],
     cosechas: [],
     historial_estados: [ { anterior: "VACIA", nuevo: "EN_CULTIVO", fecha: new Date("2026-05-15") } ] },
@@ -56,20 +63,20 @@ db.ciclos_cultivo.insertMany([
   { codigo_siembra: "SIE-0004", estado: "ABIERTA", activa: true,
     fecha_siembra: new Date("2026-02-01"),
     peces_sembrados: 15000, peces_en_agua: 15000, peso_promedio_g: 95.2,
-    centro: { nombre: "Centro ReloncavÃ­", comuna: "CochamÃ³", region: "Los Lagos" },
+    centro: { nombre: "Centro Reloncaví", comuna: "Cochamó", region: "Los Lagos" },
     jaula: { numero: 1, capacidad_max_peces: 18000, volumen_m3: 12000, estado: "EN_CULTIVO" },
-    especie: { nombre_comun: "SalmÃ³n del AtlÃ¡ntico", nombre_cientifico: "Salmo salar" },
+    especie: { nombre_comun: "Salmón del Atlántico", nombre_cientifico: "Salmo salar" },
     etiquetas: ["salmon_atlantico", "los_lagos", "en_engorda"],
-    alerta_sanitaria: "RevisiÃ³n de piojo de mar pendiente",
+    alerta_sanitaria: "Revisión de piojo de mar pendiente",
     cosechas: [],
     historial_estados: [ { anterior: "VACIA", nuevo: "EN_CULTIVO", fecha: new Date("2026-02-01") } ] },
 
   { codigo_siembra: "SIE-0005", estado: "ABIERTA", activa: true,
     fecha_siembra: new Date("2025-12-10"),
     peces_sembrados: 12000, peces_en_agua: 7000, peso_promedio_g: 88.0,
-    centro: { nombre: "Centro ReloncavÃ­", comuna: "CochamÃ³", region: "Los Lagos" },
+    centro: { nombre: "Centro Reloncaví", comuna: "Cochamó", region: "Los Lagos" },
     jaula: { numero: 2, capacidad_max_peces: 15000, volumen_m3: 10000, estado: "EN_COSECHA" },
-    especie: { nombre_comun: "SalmÃ³n coho", nombre_cientifico: "Oncorhynchus kisutch" },
+    especie: { nombre_comun: "Salmón coho", nombre_cientifico: "Oncorhynchus kisutch" },
     etiquetas: ["salmon_coho", "los_lagos", "cosecha_parcial"],
     cosechas: [
       { fecha: new Date("2026-11-05"), planta: { nombre: "Planta Chinquihue", comuna: "Puerto Montt" },
@@ -81,9 +88,9 @@ db.ciclos_cultivo.insertMany([
   { codigo_siembra: "SIE-0006", estado: "CERRADA", activa: false,
     fecha_siembra: new Date("2025-03-01"),
     peces_sembrados: 8000, peces_en_agua: 0, peso_promedio_g: 70.0,
-    centro: { nombre: "Centro QuellÃ³n Norte", comuna: "QuellÃ³n", region: "Los Lagos" },
+    centro: { nombre: "Centro Quellón Norte", comuna: "Quellón", region: "Los Lagos" },
     jaula: { numero: 1, capacidad_max_peces: 10000, volumen_m3: 7000, estado: "MANTENCION" },
-    especie: { nombre_comun: "SalmÃ³n del AtlÃ¡ntico", nombre_cientifico: "Salmo salar" },
+    especie: { nombre_comun: "Salmón del Atlántico", nombre_cientifico: "Salmo salar" },
     etiquetas: ["salmon_atlantico", "chiloe", "centro_inactivo"],
     motivo_cierre: "Mortalidad de 500 peces",
     cosechas: [
@@ -99,7 +106,7 @@ db.ciclos_cultivo.insertMany([
     peces_sembrados: 9000, peces_en_agua: 9000, peso_promedio_g: 82.3,
     centro: { nombre: "Centro Huar", comuna: "Calbuco", region: "Los Lagos" },
     jaula: { numero: 1, capacidad_max_peces: 10000, volumen_m3: 7500, estado: "EN_CULTIVO" },
-    especie: { nombre_comun: "SalmÃ³n coho", nombre_cientifico: "Oncorhynchus kisutch" },
+    especie: { nombre_comun: "Salmón coho", nombre_cientifico: "Oncorhynchus kisutch" },
     etiquetas: ["salmon_coho", "calbuco", "en_engorda"],
     cosechas: [],
     historial_estados: [ { anterior: "VACIA", nuevo: "EN_CULTIVO", fecha: new Date("2026-04-20") } ] },
@@ -109,7 +116,7 @@ db.ciclos_cultivo.insertMany([
     peces_sembrados: 11000, peces_en_agua: 4000, peso_promedio_g: 110.4,
     centro: { nombre: "Centro Huar", comuna: "Calbuco", region: "Los Lagos" },
     jaula: { numero: 2, capacidad_max_peces: 12000, volumen_m3: 8500, estado: "EN_COSECHA" },
-    especie: { nombre_comun: "SalmÃ³n del AtlÃ¡ntico", nombre_cientifico: "Salmo salar" },
+    especie: { nombre_comun: "Salmón del Atlántico", nombre_cientifico: "Salmo salar" },
     etiquetas: ["salmon_atlantico", "calbuco", "cosecha_parcial"],
     cosechas: [
       { fecha: new Date("2026-10-28"), planta: { nombre: "Planta Calbuco Sur", comuna: "Calbuco" },
@@ -125,7 +132,7 @@ db.ciclos_cultivo.insertMany([
     peces_sembrados: 500, peces_en_agua: 500, peso_promedio_g: 50.0,
     centro: { nombre: "Centro Angelmo", comuna: "Puerto Montt", region: "Los Lagos" },
     jaula: { numero: 9, capacidad_max_peces: 1000, volumen_m3: 500, estado: "EN_CULTIVO" },
-    especie: { nombre_comun: "Trucha arcoÃ­ris", nombre_cientifico: "Oncorhynchus mykiss" },
+    especie: { nombre_comun: "Trucha arcoíris", nombre_cientifico: "Oncorhynchus mykiss" },
     etiquetas: ["prueba"], cosechas: [], historial_estados: [] },
 
   { codigo_siembra: "SIE-0010", estado: "ABIERTA", activa: true,
@@ -133,7 +140,7 @@ db.ciclos_cultivo.insertMany([
     peces_sembrados: 800, peces_en_agua: 800, peso_promedio_g: 50.0,
     centro: { nombre: "Centro Angelmo", comuna: "Puerto Montt", region: "Los Lagos" },
     jaula: { numero: 9, capacidad_max_peces: 1000, volumen_m3: 500, estado: "EN_CULTIVO" },
-    especie: { nombre_comun: "Trucha arcoÃ­ris", nombre_cientifico: "Oncorhynchus mykiss" },
+    especie: { nombre_comun: "Trucha arcoíris", nombre_cientifico: "Oncorhynchus mykiss" },
     etiquetas: ["prueba"], cosechas: [], historial_estados: [] },
 
   { codigo_siembra: "SIE-0011", estado: "ABIERTA", activa: true,
@@ -141,7 +148,7 @@ db.ciclos_cultivo.insertMany([
     peces_sembrados: 9000, peces_en_agua: 9000, peso_promedio_g: 82.3,
     centro: { nombre: "Centro Huar", comuna: "Calbuco", region: "Los Lagos" },
     jaula: { numero: 1, capacidad_max_peces: 10000, volumen_m3: 7500, estado: "EN_CULTIVO" },
-    especie: { nombre_comun: "SalmÃ³n coho", nombre_cientifico: "Oncorhynchus kisutch" },
+    especie: { nombre_comun: "Salmón coho", nombre_cientifico: "Oncorhynchus kisutch" },
     etiquetas: ["salmon_coho", "calbuco", "duplicado"],
     cosechas: [], historial_estados: [] }
 ]);
@@ -153,7 +160,7 @@ db.ciclos_cultivo.countDocuments();
 
 use('salmotrack_bd');
 
-// R1. Siembras activas (proyecciÃ³n sin _id)
+// R1. Siembras activas (proyección sin _id)
 db.ciclos_cultivo.find(
   { activa: true },
   { _id: 0, codigo_siembra: 1, estado: 1, peces_en_agua: 1 }
@@ -171,7 +178,7 @@ db.ciclos_cultivo.find(
   { _id: 0, codigo_siembra: 1, estado: 1 }
 );
 
-// R4. Arreglo con $all: salmÃ³n del AtlÃ¡ntico con cosecha parcial
+// R4. Arreglo con $all: salmón del Atlántico con cosecha parcial
 db.ciclos_cultivo.find(
   { etiquetas: { $all: ["salmon_atlantico", "cosecha_parcial"] } },
   { _id: 0, codigo_siembra: 1, etiquetas: 1 }
@@ -201,7 +208,7 @@ db.ciclos_cultivo.find(
   { _id: 0, codigo_siembra: 1, "jaula.estado": 1, alerta_sanitaria: 1 }
 );
 
-// R9. sort + limit: las 3 siembras activas con mÃ¡s peces en el agua
+// R9. sort + limit: las 3 siembras activas con más peces en el agua
 db.ciclos_cultivo.find(
   { activa: true },
   { _id: 0, codigo_siembra: 1, peces_en_agua: 1 }
@@ -237,7 +244,7 @@ db.ciclos_cultivo.updateOne(
   }
 );
 
-// U2. Cosecha final de los Ãºltimos 5.000: cierra la siembra y deja la jaula VACIA
+// U2. Cosecha final de los últimos 5.000: cierra la siembra y deja la jaula VACIA
 db.ciclos_cultivo.updateOne(
   { codigo_siembra: "SIE-0001" },
   {
@@ -265,13 +272,13 @@ db.ciclos_cultivo.updateMany(
   { $inc: { peso_promedio_g: 5 } }
 );
 
-// U5. $unset: se resolviÃ³ la alerta sanitaria de SIE-0004
+// U5. $unset: se resolvió la alerta sanitaria de SIE-0004
 db.ciclos_cultivo.updateOne(
   { codigo_siembra: "SIE-0004" },
   { $unset: { alerta_sanitaria: "" } }
 );
 
-// Verificar cÃ³mo quedÃ³ SIE-0001 despuÃ©s de U1 y U2
+// Verificar cómo quedó SIE-0001 después de U1 y U2
 db.ciclos_cultivo.find(
   { codigo_siembra: "SIE-0001" },
   { _id: 0, estado: 1, activa: 1, peces_en_agua: 1, "jaula.estado": 1, cosechas: 1, historial_estados: 1 }
@@ -281,7 +288,7 @@ db.ciclos_cultivo.find(
 
 use('salmotrack_bd');
 
-// D1. deleteOne: SIE-0011 se registrÃ³ dos veces (es igual a SIE-0007)
+// D1. deleteOne: SIE-0011 se registró dos veces (es igual a SIE-0007)
 db.ciclos_cultivo.deleteOne({ codigo_siembra: "SIE-0011" });
 
 // D2. deleteMany: borrar solo los registros de prueba
